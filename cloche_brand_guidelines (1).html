@@ -1,0 +1,1092 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>cloche — Brand Guidelines</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --color-cream: #F5F1E8;
+            --color-butter: #FAF6EE;
+            --color-coffee: #5C4A3D;
+            --color-caramel: #8B6F47;
+            --color-leaf: #6B8E6F;
+            --color-text: #3D3D3D;
+            --color-light: #E8DFD5;
+            --color-accent: #D4A574;
+            
+            --font-display: 'Cormorant Garamond', serif;
+            --font-body: 'Source Sans 3', sans-serif;
+            
+            --spacing-xs: 0.5rem;
+            --spacing-s: 1rem;
+            --spacing-m: 2rem;
+            --spacing-l: 3rem;
+            --spacing-xl: 4rem;
+        }
+
+        body {
+            background: var(--color-cream);
+            color: var(--color-text);
+            font-family: var(--font-body);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* HEADER & NAVIGATION */
+        header {
+            position: sticky;
+            top: 0;
+            background: rgba(245, 241, 232, 0.98);
+            backdrop-filter: blur(8px);
+            padding: var(--spacing-m) var(--spacing-l);
+            border-bottom: 1px solid var(--color-light);
+            z-index: 100;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-header {
+            font-family: var(--font-display);
+            font-size: 1.4rem;
+            font-weight: 600;
+            letter-spacing: 0.15em;
+            color: var(--color-coffee);
+        }
+
+        nav {
+            display: flex;
+            gap: var(--spacing-l);
+            list-style: none;
+        }
+
+        nav a {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--color-text);
+            text-decoration: none;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--color-leaf);
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                display: none;
+            }
+            header {
+                flex-direction: column;
+                gap: var(--spacing-s);
+            }
+        }
+
+        /* MAIN CONTENT */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: var(--spacing-xl);
+        }
+
+        /* HERO SECTION */
+        .hero {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--spacing-xl);
+            align-items: center;
+            margin-bottom: var(--spacing-xl);
+        }
+
+        .hero-text h1 {
+            font-family: var(--font-display);
+            font-size: 4rem;
+            font-weight: 400;
+            line-height: 1.1;
+            margin-bottom: var(--spacing-m);
+            color: var(--color-coffee);
+            letter-spacing: -0.02em;
+        }
+
+        .hero-text p {
+            font-size: 1.1rem;
+            color: var(--color-caramel);
+            margin-bottom: var(--spacing-s);
+            max-width: 90%;
+        }
+
+        .hero-symbol {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 400px;
+            background: linear-gradient(135deg, var(--color-butter) 0%, var(--color-light) 100%);
+            border-radius: 2px;
+            padding: var(--spacing-l);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-symbol::before {
+            content: '';
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            top: -50px;
+            right: -50px;
+            background: radial-gradient(circle, rgba(212, 165, 116, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        @media (max-width: 768px) {
+            .hero {
+                grid-template-columns: 1fr;
+            }
+            .hero-text h1 {
+                font-size: 2.5rem;
+            }
+            .hero-symbol {
+                height: 300px;
+            }
+        }
+
+        /* SECTION TITLES */
+        .section-title {
+            font-family: var(--font-display);
+            font-size: 2.5rem;
+            font-weight: 400;
+            color: var(--color-coffee);
+            margin-top: var(--spacing-xl);
+            margin-bottom: var(--spacing-l);
+            padding-bottom: var(--spacing-m);
+            border-bottom: 1px solid var(--color-light);
+            letter-spacing: -0.01em;
+        }
+
+        /* LOGO SECTION */
+        .logo-showcase {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: var(--spacing-l);
+            margin-bottom: var(--spacing-xl);
+        }
+
+        .logo-item {
+            background: var(--color-butter);
+            padding: var(--spacing-l);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 250px;
+            border: 1px solid var(--color-light);
+        }
+
+        .logo-item h3 {
+            font-family: var(--font-display);
+            font-size: 1.2rem;
+            margin-top: var(--spacing-m);
+            text-align: center;
+            color: var(--color-text);
+            font-weight: 400;
+        }
+
+        .logo-item p {
+            font-size: 0.85rem;
+            color: var(--color-caramel);
+            text-align: center;
+            margin-top: var(--spacing-xs);
+        }
+
+        svg {
+            max-width: 150px;
+            height: auto;
+        }
+
+        /* COLOR PALETTE */
+        .palette {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: var(--spacing-m);
+            margin-bottom: var(--spacing-xl);
+        }
+
+        .color-swatch {
+            border: 1px solid var(--color-light);
+        }
+
+        .color-block {
+            width: 100%;
+            height: 200px;
+            transition: transform 0.3s ease;
+        }
+
+        .color-swatch:hover .color-block {
+            transform: scale(1.05);
+        }
+
+        .color-info {
+            padding: var(--spacing-m);
+            background: var(--color-butter);
+        }
+
+        .color-name {
+            font-family: var(--font-display);
+            font-size: 1.1rem;
+            color: var(--color-coffee);
+            margin-bottom: var(--spacing-xs);
+        }
+
+        .color-code {
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            color: var(--color-caramel);
+        }
+
+        .color-usage {
+            font-size: 0.8rem;
+            color: var(--color-text);
+            margin-top: var(--spacing-xs);
+            font-style: italic;
+        }
+
+        /* TYPOGRAPHY SECTION */
+        .typography-grid {
+            display: grid;
+            gap: var(--spacing-l);
+            margin-bottom: var(--spacing-xl);
+        }
+
+        .font-family-block {
+            background: var(--color-butter);
+            padding: var(--spacing-l);
+            border: 1px solid var(--color-light);
+        }
+
+        .font-family-block h3 {
+            font-family: var(--font-display);
+            font-size: 1.3rem;
+            color: var(--color-coffee);
+            margin-bottom: var(--spacing-m);
+        }
+
+        .typography-demo {
+            margin: var(--spacing-m) 0;
+        }
+
+        .typography-demo p {
+            margin-bottom: var(--spacing-s);
+        }
+
+        .display-demo {
+            font-family: var(--font-display);
+            font-size: 3rem;
+            font-weight: 400;
+            color: var(--color-coffee);
+            line-height: 1.1;
+            letter-spacing: -0.01em;
+        }
+
+        .body-demo {
+            font-family: var(--font-body);
+            font-size: 1rem;
+            color: var(--color-text);
+            line-height: 1.7;
+        }
+
+        .label-demo {
+            font-family: 'Courier New', monospace;
+            font-size: 0.8rem;
+            color: var(--color-caramel);
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+        }
+
+        /* APPLICATIONS */
+        .applications-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: var(--spacing-l);
+            margin-bottom: var(--spacing-xl);
+        }
+
+        .application {
+            border: 1px solid var(--color-light);
+            overflow: hidden;
+        }
+
+        .application-title {
+            background: var(--color-light);
+            padding: var(--spacing-m);
+            font-family: var(--font-display);
+            font-size: 1.2rem;
+            color: var(--color-coffee);
+            border-bottom: 1px solid var(--color-light);
+        }
+
+        .application-preview {
+            background: var(--color-butter);
+            padding: var(--spacing-l);
+            min-height: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        /* BUSINESS CARD */
+        .business-card {
+            width: 90mm;
+            height: 50mm;
+            background: white;
+            border: 1px solid var(--color-coffee);
+            padding: 8mm;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: 0 4px 12px rgba(92, 74, 61, 0.1);
+        }
+
+        .bc-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+
+        .bc-name {
+            font-family: var(--font-display);
+            font-size: 1.4rem;
+            color: var(--color-coffee);
+            letter-spacing: 0.15em;
+        }
+
+        .bc-symbol {
+            width: 20mm;
+            height: 20mm;
+        }
+
+        .bc-contact {
+            font-family: var(--font-body);
+            font-size: 0.7rem;
+            color: var(--color-caramel);
+            line-height: 1.4;
+        }
+
+        /* EMAIL SIGNATURE */
+        .email-signature {
+            width: 100%;
+            max-width: 500px;
+            background: white;
+            border: 1px solid var(--color-light);
+            padding: var(--spacing-m);
+            font-family: var(--font-body);
+            font-size: 0.9rem;
+        }
+
+        .email-sig-header {
+            display: flex;
+            gap: var(--spacing-m);
+            margin-bottom: var(--spacing-m);
+            padding-bottom: var(--spacing-m);
+            border-bottom: 1px solid var(--color-light);
+        }
+
+        .email-sig-icon {
+            width: 40px;
+            height: 40px;
+            flex-shrink: 0;
+        }
+
+        .email-sig-text h4 {
+            font-family: var(--font-display);
+            font-size: 1rem;
+            color: var(--color-coffee);
+            margin-bottom: var(--spacing-xs);
+            font-weight: 400;
+        }
+
+        .email-sig-text p {
+            color: var(--color-caramel);
+            font-size: 0.85rem;
+            margin: 0;
+        }
+
+        .email-sig-contact {
+            color: var(--color-text);
+            font-size: 0.8rem;
+            line-height: 1.6;
+        }
+
+        .email-sig-contact a {
+            color: var(--color-leaf);
+            text-decoration: none;
+        }
+
+        /* INSTAGRAM POSTS */
+        .instagram-mockup {
+            aspect-ratio: 1 / 1;
+            background: linear-gradient(135deg, var(--color-butter) 0%, var(--color-cream) 100%);
+            display: flex;
+            flex-direction: column;
+            padding: var(--spacing-m);
+            justify-content: space-between;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .instagram-mockup::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: repeating-linear-gradient(
+                45deg,
+                transparent,
+                transparent 10px,
+                rgba(212, 165, 116, 0.03) 10px,
+                rgba(212, 165, 116, 0.03) 20px
+            );
+            pointer-events: none;
+        }
+
+        .ig-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1;
+        }
+
+        .ig-account {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-s);
+        }
+
+        .ig-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 2px solid var(--color-coffee);
+        }
+
+        .ig-name {
+            font-family: var(--font-body);
+            font-weight: 600;
+            color: var(--color-coffee);
+            font-size: 0.9rem;
+        }
+
+        .ig-content {
+            z-index: 1;
+            text-align: center;
+        }
+
+        .ig-visual {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto var(--spacing-m);
+            background: rgba(255, 255, 255, 0.6);
+            border: 1px solid var(--color-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .ig-caption {
+            font-family: var(--font-body);
+            font-size: 0.8rem;
+            color: var(--color-text);
+            line-height: 1.5;
+            margin-bottom: var(--spacing-s);
+        }
+
+        .ig-footer {
+            display: flex;
+            gap: var(--spacing-s);
+            justify-content: center;
+            z-index: 1;
+            font-size: 1.2rem;
+        }
+
+        /* PACKAGING */
+        .packaging-label {
+            width: 100%;
+            max-width: 400px;
+            background: white;
+            padding: var(--spacing-m);
+            border: 2px solid var(--color-coffee);
+            text-align: center;
+        }
+
+        .label-top {
+            margin-bottom: var(--spacing-m);
+            padding-bottom: var(--spacing-m);
+            border-bottom: 1px solid var(--color-light);
+        }
+
+        .label-name {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            color: var(--color-coffee);
+            letter-spacing: 0.1em;
+            margin-bottom: var(--spacing-s);
+        }
+
+        .label-description {
+            font-family: var(--font-body);
+            font-size: 0.85rem;
+            color: var(--color-text);
+            line-height: 1.5;
+            margin-bottom: var(--spacing-m);
+        }
+
+        .label-details {
+            font-family: 'Courier New', monospace;
+            font-size: 0.75rem;
+            color: var(--color-caramel);
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--spacing-s);
+            text-align: left;
+        }
+
+        .detail-row {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .detail-label {
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: var(--spacing-xs);
+        }
+
+        .detail-value {
+            font-weight: 400;
+        }
+
+        /* STORY / FOOTER CARD */
+        .story-card {
+            aspect-ratio: 9 / 16;
+            background: linear-gradient(180deg, var(--color-butter) 0%, var(--color-light) 100%);
+            padding: var(--spacing-m);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            text-align: center;
+            position: relative;
+        }
+
+        .story-icon {
+            width: 60px;
+            height: 60px;
+        }
+
+        .story-text {
+            font-family: var(--font-display);
+            font-size: 2rem;
+            color: var(--color-coffee);
+            line-height: 1.2;
+            margin: var(--spacing-m) 0;
+        }
+
+        .story-cta {
+            font-family: var(--font-body);
+            font-size: 0.9rem;
+            color: var(--color-leaf);
+            font-weight: 600;
+            letter-spacing: 0.1em;
+        }
+
+        /* PHILOSOPHY SECTION */
+        .philosophy {
+            background: var(--color-butter);
+            padding: var(--spacing-l);
+            border: 1px solid var(--color-light);
+            margin-bottom: var(--spacing-xl);
+        }
+
+        .philosophy h3 {
+            font-family: var(--font-display);
+            font-size: 1.8rem;
+            color: var(--color-coffee);
+            margin-bottom: var(--spacing-m);
+            font-weight: 400;
+        }
+
+        .philosophy p {
+            color: var(--color-text);
+            line-height: 1.8;
+            margin-bottom: var(--spacing-m);
+        }
+
+        .philosophy p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* FOOTER */
+        footer {
+            background: var(--color-coffee);
+            color: var(--color-cream);
+            text-align: center;
+            padding: var(--spacing-l);
+            margin-top: var(--spacing-xl);
+            font-size: 0.9rem;
+        }
+
+        /* ANIMATIONS */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        section {
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: var(--spacing-m);
+            }
+
+            .section-title {
+                font-size: 1.8rem;
+            }
+
+            nav {
+                flex-direction: column;
+                gap: var(--spacing-s);
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo-header">cloche</div>
+        <nav>
+            <a href="#logo">Símbolo</a>
+            <a href="#palette">Cores</a>
+            <a href="#typography">Tipografia</a>
+            <a href="#applications">Aplicações</a>
+            <a href="#philosophy">Filosofia</a>
+        </nav>
+    </header>
+
+    <div class="container">
+        <!-- HERO -->
+        <section class="hero">
+            <div class="hero-text">
+                <h1>cloche</h1>
+                <p><em>comida com memória</em></p>
+                <p>Uma marca que nasce da ideia de algo que cobre, protege e guarda — seja o alimento, seja o corpo. Um gesto silencioso de cuidado.</p>
+            </div>
+            <div class="hero-symbol">
+                <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" style="max-width: 180px;">
+                    <!-- Cúpula principal -->
+                    <path d="M 50 150 Q 100 50 150 150" fill="none" stroke="#5C4A3D" stroke-width="3" stroke-linecap="round"/>
+                    <!-- Base -->
+                    <line x1="50" y1="150" x2="150" y2="150" stroke="#5C4A3D" stroke-width="3" stroke-linecap="round"/>
+                </svg>
+            </div>
+        </section>
+
+        <!-- SÍMBOLO & LOGO -->
+        <section id="logo">
+            <h2 class="section-title">Símbolo & Logo</h2>
+            
+            <div class="logo-showcase">
+                <div class="logo-item">
+                    <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M 50 150 Q 100 50 150 150" fill="none" stroke="#5C4A3D" stroke-width="3" stroke-linecap="round"/>
+                        <line x1="50" y1="150" x2="150" y2="150" stroke="#5C4A3D" stroke-width="3" stroke-linecap="round"/>
+                    </svg>
+                    <h3>Símbolo primário</h3>
+                    <p>Forma de cúpula — ambígua e envolvente</p>
+                </div>
+
+                <div class="logo-item">
+                    <div style="display: flex; align-items: center; gap: 1rem;">
+                        <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" style="max-width: 60px;">
+                            <path d="M 50 150 Q 100 50 150 150" fill="none" stroke="#5C4A3D" stroke-width="3" stroke-linecap="round"/>
+                            <line x1="50" y1="150" x2="150" y2="150" stroke="#5C4A3D" stroke-width="3" stroke-linecap="round"/>
+                        </svg>
+                        <div style="font-family: 'Cormorant Garamond', serif; font-size: 2rem; color: #5C4A3D; letter-spacing: 0.15em;">cloche</div>
+                    </div>
+                    <h3>Wordmark horizontal</h3>
+                    <p>Símbolo + tipografia em lockup</p>
+                </div>
+
+                <div class="logo-item">
+                    <div style="display: flex; flex-direction: column; align-items: center; gap: 0.5rem;">
+                        <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" style="max-width: 60px;">
+                            <path d="M 50 150 Q 100 50 150 150" fill="none" stroke="#5C4A3D" stroke-width="3" stroke-linecap="round"/>
+                            <line x1="50" y1="150" x2="150" y2="150" stroke="#5C4A3D" stroke-width="3" stroke-linecap="round"/>
+                        </svg>
+                        <div style="font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; color: #5C4A3D; letter-spacing: 0.15em;">cloche</div>
+                    </div>
+                    <h3>Versão empilhada</h3>
+                    <p>Para aplicações verticais</p>
+                </div>
+
+                <div class="logo-item">
+                    <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" style="opacity: 0.4;">
+                        <path d="M 50 150 Q 100 50 150 150" fill="none" stroke="#5C4A3D" stroke-width="3" stroke-linecap="round"/>
+                        <line x1="50" y1="150" x2="150" y2="150" stroke="#5C4A3D" stroke-width="3" stroke-linecap="round"/>
+                    </svg>
+                    <h3>Monocromática</h3>
+                    <p>Versão desaturada para fundos neutros</p>
+                </div>
+
+                <div class="logo-item">
+                    <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" style="filter: invert(1);">
+                        <path d="M 50 150 Q 100 50 150 150" fill="none" stroke="#5C4A3D" stroke-width="3" stroke-linecap="round"/>
+                        <line x1="50" y1="150" x2="150" y2="150" stroke="#5C4A3D" stroke-width="3" stroke-linecap="round"/>
+                    </svg>
+                    <h3>Negativa (fundo escuro)</h3>
+                    <p>Invertida para contraste</p>
+                </div>
+
+                <div class="logo-item">
+                    <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M 50 150 Q 100 50 150 150" fill="none" stroke="#5C4A3D" stroke-width="3" stroke-linecap="round"/>
+                        <line x1="50" y1="150" x2="150" y2="150" stroke="#5C4A3D" stroke-width="3" stroke-linecap="round"/>
+                    </svg>
+                    <h3>Favicon / Mark</h3>
+                    <p>Símbolo isolado para redes e apps</p>
+                </div>
+            </div>
+
+            <div class="philosophy">
+                <h3>Conceitual: A forma de abrigo</h3>
+                <p>A cúpula é interpretada de três formas — nem é preciso escolher. Um chapéu cloche dos anos 1920 (delicadeza, proximidade, forma envolvente). Uma tampa gastronômica que guarda o calor do que foi preparado. Um abrigo universal — o símbolo do que cobre e protege.</p>
+                <p>Uma linha única reforça a sofisticação silenciosa. A marca não grita. Apenas <em>está</em>, presente como um gesto de cuidado já completado.</p>
+            </div>
+        </section>
+
+        <!-- PALETA -->
+        <section id="palette">
+            <h2 class="section-title">Paleta de Cores</h2>
+            
+            <div class="palette">
+                <div class="color-swatch">
+                    <div class="color-block" style="background: #F5F1E8;"></div>
+                    <div class="color-info">
+                        <div class="color-name">Cream (primária)</div>
+                        <div class="color-code">#F5F1E8</div>
+                        <div class="color-usage">Fundo principal — o papel da marca</div>
+                    </div>
+                </div>
+
+                <div class="color-swatch">
+                    <div class="color-block" style="background: #FAF6EE;"></div>
+                    <div class="color-info">
+                        <div class="color-name">Butter (luz)</div>
+                        <div class="color-code">#FAF6EE</div>
+                        <div class="color-usage">Destaques, cards, áreas de respiração</div>
+                    </div>
+                </div>
+
+                <div class="color-swatch">
+                    <div class="color-block" style="background: #5C4A3D;"></div>
+                    <div class="color-info">
+                        <div class="color-name">Coffee (texto)</div>
+                        <div class="color-code">#5C4A3D</div>
+                        <div class="color-usage">Tipografia principal, logos, estrutura</div>
+                    </div>
+                </div>
+
+                <div class="color-swatch">
+                    <div class="color-block" style="background: #8B6F47;"></div>
+                    <div class="color-info">
+                        <div class="color-name">Caramel (suporte)</div>
+                        <div class="color-code">#8B6F47</div>
+                        <div class="color-usage">Textos secundários, detalhes, sensação de profundidade</div>
+                    </div>
+                </div>
+
+                <div class="color-swatch">
+                    <div class="color-block" style="background: #6B8E6F;"></div>
+                    <div class="color-info">
+                        <div class="color-name">Leaf (acento)</div>
+                        <div class="color-code">#6B8E6F</div>
+                        <div class="color-usage">Acentos discretos — frescor, ingredientes vivos</div>
+                    </div>
+                </div>
+
+                <div class="color-swatch">
+                    <div class="color-block" style="background: #D4A574;"></div>
+                    <div class="color-info">
+                        <div class="color-name">Accent (warmth)</div>
+                        <div class="color-code">#D4A574</div>
+                        <div class="color-usage">Detalhes quentes — bolo assado, memória sensorial</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="philosophy">
+                <h3>Lógica da paleta</h3>
+                <p>As cores contam uma história sensorial: cremes e manteiga (a base do bolo, o calor da cozinha) conversam com café e caramelo (profundidade, tempo sedimentado). Um verde-folha discreto surge apenas como acento — é a vida, o frescor dos ingredientes que entram na receita hoje.</p>
+                <p>Nada é saturado. As cores parecem <em>envelhecidas</em> pelo tempo, como papel de parede numa cozinha antiga onde avós cozinhavam. A paleta não é vibrante — é <em>lembrada</em>.</p>
+            </div>
+        </section>
+
+        <!-- TIPOGRAFIA -->
+        <section id="typography">
+            <h2 class="section-title">Tipografia</h2>
+            
+            <div class="typography-grid">
+                <div class="font-family-block">
+                    <h3>Display — Cormorant Garamond</h3>
+                    <p style="color: #8B6F47; font-size: 0.9rem; margin-bottom: var(--spacing-m);">Serifada editorial contemporânea | Peso: 400, 600</p>
+                    
+                    <div class="typography-demo">
+                        <div class="display-demo">cloche</div>
+                        <p style="margin-top: var(--spacing-s); color: #3D3D3D; font-size: 0.9rem;">Uso: títulos, logos, nomes de produtos, headlines</p>
+                    </div>
+
+                    <div class="typography-demo">
+                        <div style="font-family: var(--font-display); font-size: 2rem; color: #5C4A3D; letter-spacing: -0.01em;">Comida com memória</div>
+                        <p style="margin-top: var(--spacing-s); color: #3D3D3D; font-size: 0.9rem;">A serifada traz elegância discreta, sem pastiche retrô. Ecoa anos 1920 mas fala hoje.</p>
+                    </div>
+                </div>
+
+                <div class="font-family-block">
+                    <h3>Body — Source Sans 3</h3>
+                    <p style="color: #8B6F47; font-size: 0.9rem; margin-bottom: var(--spacing-m);">Sans humanista refinada | Peso: 400, 500, 600</p>
+                    
+                    <div class="typography-demo">
+                        <div class="body-demo">Biscoito de polvilho doce com coco ralado e raspas de limão, feito fresco hoje, com farinha de trigo, gema de ovo caipira, manteiga sem sal e acúcar cristal. Comido melhor quentinho.</div>
+                        <p style="margin-top: var(--spacing-s); color: #3D3D3D; font-size: 0.9rem;">Legível, quente e sensível. Não corporativa. Pequenas variações que sugerem o gesto manual.</p>
+                    </div>
+                </div>
+
+                <div class="font-family-block">
+                    <h3>Técnica — Courier New (Monospace)</h3>
+                    <p style="color: #8B6F47; font-size: 0.9rem; margin-bottom: var(--spacing-m);">Para medidas, datas, etiquetas</p>
+                    
+                    <div class="typography-demo">
+                        <div class="label-demo">LOTE: 2026.04 | VALIDADE: 08/05/2026 | PESO: 45G</div>
+                        <p style="margin-top: var(--spacing-s); color: #3D3D3D; font-size: 0.9rem;">Uso mínimo, preciso, para informações funcionais</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="philosophy">
+                <h3>Hierarquia tipográfica</h3>
+                <p>A escolha equilibra dois extremos: uma serifada editorial (que ecoa elegância contida dos anos 1920, mas sem pastiche) e uma sans humanista para corpo (legível, quente, com pequenas variações que remetem ao gesto manual). Juntas, criam linguagem que não é retrô, mas <em>histórica</em> — como um caderno de receitas antigo consultado hoje com olhos atuais.</p>
+                <p>O spacing generoso entre letras nas aplicações principais reforça o conceito central: <em>respiração</em> e <em>presença</em>.</p>
+            </div>
+        </section>
+
+        <!-- APLICAÇÕES -->
+        <section id="applications">
+            <h2 class="section-title">Aplicações</h2>
+
+            <!-- BUSINESS CARD -->
+            <div class="applications-grid" style="margin-bottom: var(--spacing-xl);">
+                <div class="application">
+                    <div class="application-title">Cartão de visita</div>
+                    <div class="application-preview">
+                        <div class="business-card">
+                            <div class="bc-header">
+                                <div class="bc-name">cloche</div>
+                                <svg class="bc-symbol" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M 50 150 Q 100 50 150 150" fill="none" stroke="#5C4A3D" stroke-width="3" stroke-linecap="round"/>
+                                    <line x1="50" y1="150" x2="150" y2="150" stroke="#5C4A3D" stroke-width="3" stroke-linecap="round"/>
+                                </svg>
+                            </div>
+                            <div class="bc-contact">
+                                <p style="margin: 0; font-weight: 600;">Café & Biscoitos</p>
+                                <p style="margin: 2px 0 0 0;">@silvermontco</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- EMAIL SIGNATURE -->
+                <div class="application">
+                    <div class="application-title">Assinatura de e-mail</div>
+                    <div class="application-preview">
+                        <div class="email-signature">
+                            <div class="email-sig-header">
+                                <svg class="email-sig-icon" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M 50 150 Q 100 50 150 150" fill="none" stroke="#5C4A3D" stroke-width="3" stroke-linecap="round"/>
+                                    <line x1="50" y1="150" x2="150" y2="150" stroke="#5C4A3D" stroke-width="3" stroke-linecap="round"/>
+                                </svg>
+                                <div class="email-sig-text">
+                                    <h4>cloche</h4>
+                                    <p>Café & Biscoitos</p>
+                                </div>
+                            </div>
+                            <div class="email-sig-contact">
+                                <a href="mailto:contato@cloche.br">contato@cloche.br</a><br>
+                                <a href="https://instagram.com/cloche.cafe">@cloche.cafe</a><br>
+                                São Paulo, SP
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- INSTAGRAM POST -->
+            <div class="applications-grid" style="margin-bottom: var(--spacing-xl);">
+                <div class="application">
+                    <div class="application-title">Post Instagram — Produto</div>
+                    <div class="application-preview">
+                        <div class="instagram-mockup">
+                            <div class="ig-header">
+                                <div class="ig-account">
+                                    <svg class="ig-avatar" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                                        <circle cx="100" cy="100" r="90" fill="#FAF6EE"/>
+                                        <path d="M 50 150 Q 100 50 150 150" fill="none" stroke="#5C4A3D" stroke-width="3" stroke-linecap="round"/>
+                                        <line x1="50" y1="150" x2="150" y2="150" stroke="#5C4A3D" stroke-width="3" stroke-linecap="round"/>
+                                    </svg>
+                                    <div class="ig-name">cloche.cafe</div>
+                                </div>
+                                <div style="color: #5C4A3D; font-size: 1.5rem; cursor: pointer;">⋮</div>
+                            </div>
+                            <div class="ig-content">
+                                <div class="ig-visual">
+                                    <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" style="width: 80px; height: 80px;">
+                                        <circle cx="50" cy="50" r="40" fill="#E8DFD5" stroke="#8B6F47" stroke-width="2"/>
+                                    </svg>
+                                </div>
+                                <div class="ig-caption">polvilho doce + coco + limão<br><br>feito hoje<br>quentinho agora</div>
+                                <div class="ig-footer">
+                                    <span style="cursor: pointer;">♡</span>
+                                    <span style="cursor: pointer;">💬</span>
+                                    <span style="cursor: pointer;">📤</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- INSTAGRAM STORY -->
+                <div class="application">
+                    <div class="application-title">Story Instagram — CTA</div>
+                    <div class="application-preview" style="padding: 0;">
+                        <div class="story-card">
+                            <svg class="story-icon" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M 50 150 Q 100 50 150 150" fill="none" stroke="#5C4A3D" stroke-width="3" stroke-linecap="round"/>
+                                <line x1="50" y1="150" x2="150" y2="150" stroke="#5C4A3D" stroke-width="3" stroke-linecap="round"/>
+                            </svg>
+                            <div class="story-text">disponível<br>hoje</div>
+                            <div class="story-cta">↑ TAP ↑</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PACKAGING -->
+            <div class="applications-grid" style="margin-bottom: var(--spacing-xl);">
+                <div class="application">
+                    <div class="application-title">Etiqueta / Embalagem</div>
+                    <div class="application-preview">
+                        <div class="packaging-label">
+                            <div class="label-top">
+                                <svg style="width: 40px; height: 40px; margin-bottom: var(--spacing-s);" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M 50 150 Q 100 50 150 150" fill="none" stroke="#5C4A3D" stroke-width="3" stroke-linecap="round"/>
+                                    <line x1="50" y1="150" x2="150" y2="150" stroke="#5C4A3D" stroke-width="3" stroke-linecap="round"/>
+                                </svg>
+                                <div class="label-name">cloche</div>
+                                <div class="label-description">biscoito de polvilho doce com coco ralado e raspas de limão</div>
+                            </div>
+                            <div class="label-details">
+                                <div class="detail-row">
+                                    <span class="detail-label">Lote</span>
+                                    <span class="detail-value">2026.04</span>
+                                </div>
+                                <div class="detail-row">
+                                    <span class="detail-label">Peso</span>
+                                    <span class="detail-value">45g</span>
+                                </div>
+                                <div class="detail-row">
+                                    <span class="detail-label">Validade</span>
+                                    <span class="detail-value">08/05/2026</span>
+                                </div>
+                                <div class="detail-row">
+                                    <span class="detail-label">Feito</span>
+                                    <span class="detail-value">23/04/2026</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- MESSAGE CARD -->
+                <div class="application">
+                    <div class="application-title">Card ao cliente</div>
+                    <div class="application-preview">
+                        <div style="width: 100%; max-width: 300px; background: white; padding: var(--spacing-m); border: 1px solid #E8DFD5; text-align: center;">
+                            <svg style="width: 30px; height: 30px; margin-bottom: var(--spacing-m);" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M 50 150 Q 100 50 150 150" fill="none" stroke="#5C4A3D" stroke-width="3" stroke-linecap="round"/>
+                                <line x1="50" y1="150" x2="150" y2="150" stroke="#5C4A3D" stroke-width="3" stroke-linecap="round"/>
+                            </svg>
+                            <p style="font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; color: #5C4A3D; margin-bottom: var(--spacing-m); font-weight: 400;">obrigada</p>
+                            <p style="font-family: 'Source Sans 3', sans-serif; font-size: 0.85rem; color: #3D3D3D; line-height: 1.6;">isto foi feito com cuidado. quentinho agora é melhor. volte amanhã.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FILOSOFIA -->
+        <section id="philosophy">
+            <h2 class="section-title">Filosofia da marca</h2>
+            
+            <div class="philosophy">
+                <h3>Como o sistema traduz "comida com memória"</h3>
+                <p>A identidade visual não fetichiza o passado, mas <em>reconhece que cozinha é tempo tornado matéria</em>. Cada escolha comunica que aqui, o que importa não é volume ou velocidade. É o gesto. O cuidado. A presença do tempo no biscoito que foi feito hoje.</p>
+                
+                <p><strong>Geometria silenciosa:</strong> a cúpula é reconhecível mas nunca óbvia. Como um gesto que já foi feito e agora apenas está lá, esperando ser descoberto.</p>
+                
+                <p><strong>Espaçamento generoso:</strong> a respiração é elemento central no design. Nada está apertado, nada se vende aos gritos. O que você vê é o suficiente.</p>
+                
+                <p><strong>Tipografia que respira:</strong> a serifada editorial fala com a história de receitas anotadas em cadernos. A sans humanista soa como quem está contando a história hoje, sem afetação.</p>
+                
+                <p><strong>Paleta envelhecida:</strong> cores que parecem ter parado o tempo — não porque são antigas, mas porque são <em>certas</em>. Como quando você entra numa cozinha e reconhece logo que ali se cozinha com presença.</p>
+                
+                <p style="margin-bottom: 0;"><strong>Aplicações sensórias:</strong> etiquetas com informação precisa, posts que falam do que foi feito hoje, stories que dizem "disponível agora" — tudo reforça a ideia central: isto é feito fresco, com tempo, para você.</p>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <p><strong>cloche</strong> — Café & Biscoitos</p>
+        <p style="margin-top: var(--spacing-s); font-size: 0.8rem; opacity: 0.8;">Brand Guidelines 2026 | Comida com memória</p>
+    </footer>
+</body>
+</html>
